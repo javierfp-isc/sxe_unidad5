@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 600" width="960" height="600" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Anatomía de una vista de formulario: lo que ves y el XML que lo produce</text>
+
+  <!-- Maqueta del formulario -->
+  <rect x="30" y="64" width="500" height="500" rx="10" fill="#eef0f2" stroke="#bbb"/>
+
+  <!-- header -->
+  <rect x="42" y="76" width="476" height="50" rx="6" fill="#ffffff" stroke="#e8710a" stroke-width="2" stroke-dasharray="6 3"/>
+  <rect x="56" y="88" width="78" height="28" rx="4" fill="#714b67"/>
+  <text x="95" y="107" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Prestar</text>
+  <g font-size="12">
+    <path d="M300,88 h70 l10,14 l-10,14 h-70 z" fill="#714b67"/>
+    <text x="335" y="106" text-anchor="middle" fill="#fff" font-weight="bold">Nuevo</text>
+    <path d="M374,88 h72 l10,14 l-10,14 h-72 l10,-14 z" fill="#e9ecef"/>
+    <text x="414" y="106" text-anchor="middle" fill="#555">Prestado</text>
+    <path d="M450,88 h56 v28 h-56 l10,-14 z" fill="#e9ecef"/>
+    <text x="482" y="106" text-anchor="middle" fill="#555">De baja</text>
+  </g>
+
+  <!-- sheet -->
+  <rect x="58" y="140" width="444" height="410" rx="6" fill="#ffffff" stroke="#1e63b5" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="80" y="182" font-size="22" font-weight="bold" fill="#333">Don Quijote</text>
+  <line x1="80" y1="190" x2="480" y2="190" stroke="#ddd"/>
+
+  <!-- group exterior y dos interiores -->
+  <rect x="72" y="204" width="416" height="112" rx="6" fill="none" stroke="#188038" stroke-width="2" stroke-dasharray="6 3"/>
+  <rect x="80" y="212" width="196" height="96" rx="4" fill="#e6f4ea" fill-opacity="0.6"/>
+  <rect x="284" y="212" width="196" height="96" rx="4" fill="#e6f4ea" fill-opacity="0.6"/>
+  <g font-size="13" fill="#333">
+    <text x="90" y="242" fill="#666">Título</text><text x="150" y="242">Don Quijote</text>
+    <line x1="150" y1="248" x2="268" y2="248" stroke="#ccc"/>
+    <text x="90" y="282" fill="#666">Autor</text><text x="150" y="282">Cervantes</text>
+    <line x1="150" y1="288" x2="268" y2="288" stroke="#ccc"/>
+    <text x="294" y="242" fill="#666">Páginas</text><text x="370" y="242">1100</text>
+    <line x1="370" y1="248" x2="472" y2="248" stroke="#ccc"/>
+    <text x="294" y="282" fill="#666">Publicado</text><text x="370" y="282">16/01/1605</text>
+    <line x1="370" y1="288" x2="472" y2="288" stroke="#ccc"/>
+  </g>
+
+  <!-- notebook -->
+  <rect x="72" y="332" width="416" height="204" rx="6" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="6 3"/>
+  <rect x="86" y="346" width="90" height="30" rx="4" fill="#ffffff" stroke="#bbb"/>
+  <rect x="87" y="370" width="88" height="8" fill="#ffffff"/>
+  <text x="131" y="366" text-anchor="middle" font-size="13" fill="#333" font-weight="bold">Resumen</text>
+  <rect x="180" y="346" width="90" height="30" rx="4" fill="#f2f2f2" stroke="#ddd"/>
+  <text x="225" y="366" text-anchor="middle" font-size="13" fill="#888">Préstamos</text>
+  <line x1="86" y1="376" x2="476" y2="376" stroke="#bbb"/>
+  <g fill="#e1e4e8">
+    <rect x="90" y="396" width="370" height="10" rx="3"/>
+    <rect x="90" y="416" width="340" height="10" rx="3"/>
+    <rect x="90" y="436" width="360" height="10" rx="3"/>
+    <rect x="90" y="456" width="220" height="10" rx="3"/>
+  </g>
+
+  <!-- Etiquetas sobre la maqueta -->
+  <g font-size="12" font-weight="bold">
+    <rect x="200" y="68" width="62" height="18" rx="9" fill="#e8710a"/><text x="231" y="81" text-anchor="middle" fill="#fff">header</text>
+    <rect x="410" y="132" width="56" height="18" rx="9" fill="#1e63b5"/><text x="438" y="145" text-anchor="middle" fill="#fff">sheet</text>
+    <rect x="396" y="196" width="84" height="18" rx="9" fill="#188038"/><text x="438" y="209" text-anchor="middle" fill="#fff">group ×3</text>
+    <rect x="380" y="324" width="100" height="18" rx="9" fill="#8e44ad"/><text x="430" y="337" text-anchor="middle" fill="#fff">notebook</text>
+  </g>
+
+  <!-- XML -->
+  <rect x="560" y="64" width="370" height="500" rx="10" fill="#f6f8fa" stroke="#ccc"/>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="576" y="94">&lt;form string="Libro"&gt;</text>
+    <text x="576" y="120" fill="#e8710a" font-weight="bold">  &lt;header&gt;</text>
+    <text x="576" y="140">    &lt;button name="action_marcar_</text>
+    <text x="576" y="158">      prestado" type="object"</text>
+    <text x="576" y="176">      string="Prestar"/&gt;</text>
+    <text x="576" y="196">    &lt;field name="estado"</text>
+    <text x="576" y="214">      widget="statusbar"/&gt;</text>
+    <text x="576" y="234" fill="#e8710a" font-weight="bold">  &lt;/header&gt;</text>
+    <text x="576" y="260" fill="#1e63b5" font-weight="bold">  &lt;sheet&gt;</text>
+    <text x="576" y="284" fill="#188038" font-weight="bold">    &lt;group&gt;</text>
+    <text x="576" y="304" fill="#188038">      &lt;group&gt; name, autor_id</text>
+    <text x="576" y="324" fill="#188038">      &lt;group&gt; paginas, publicado</text>
+    <text x="576" y="344" fill="#188038" font-weight="bold">    &lt;/group&gt;</text>
+    <text x="576" y="370" fill="#8e44ad" font-weight="bold">    &lt;notebook&gt;</text>
+    <text x="576" y="390" fill="#8e44ad">      &lt;page string="Resumen"&gt;</text>
+    <text x="576" y="410">        &lt;field name="resumen"/&gt;</text>
+    <text x="576" y="430" fill="#8e44ad">      &lt;/page&gt;</text>
+    <text x="576" y="450" fill="#8e44ad">      &lt;page string="Préstamos"&gt;…</text>
+    <text x="576" y="470" fill="#8e44ad" font-weight="bold">    &lt;/notebook&gt;</text>
+    <text x="576" y="494" fill="#1e63b5" font-weight="bold">  &lt;/sheet&gt;</text>
+    <text x="576" y="518">&lt;/form&gt;</text>
+  </g>
+  <text x="745" y="550" text-anchor="middle" font-size="12" fill="#666">Los grupos interiores se resumen: cada uno contiene sus field.</text>
+
+  <text x="280" y="588" text-anchor="middle" font-size="12" fill="#666">El color de cada recuadro coincide con el de su elemento en el XML.</text>
+</svg>

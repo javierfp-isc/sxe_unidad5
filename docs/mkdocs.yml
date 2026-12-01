@@ -1,0 +1,93 @@
+site_name: "Unidad 5 · Desarrollo de Módulos en Odoo"
+site_description: "Documentación de Unidad 5 · Desarrollo de Módulos en Odoo"
+site_author: Javier Fernández Peón
+
+# Plantilla para el repositorio de una unidad: el mkdocs.yml vive dentro de
+# docs/, así que la carpeta de documentación es esa misma (docs_dir: .).
+docs_dir: .
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - scheme: slate
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  font:
+    text: Roboto
+    code: Fira Code
+
+# El script publicar.py sustituye este nav por el generado desde los .md.
+nav:
+- Inicio: index.md
+- Contenidos:
+  - Unidad 5.1 · Estructura de un módulo en Odoo y creación: unidad5/contenidos/1-modulos-odoo.md
+  - Unidad 5.2 · Desarrollo de modelos en Odoo: unidad5/contenidos/2-modelos-odoo.md
+  - Unidad 5.3 · Desarrollo de vistas en Odoo: unidad5/contenidos/3-vistas-odoo.md
+  - Unidad 5.4 · Desarrollo de acciones y menús en Odoo: unidad5/contenidos/4-acciones-odoo.md
+  - Unidad 5.5 · Configuración de la seguridad en Odoo: unidad5/contenidos/5-seguridad-odoo.md
+- Prácticas:
+  - 'Práctica: Creación de un módulo Odoo con agente IA': unidad5/practicas/1-crear-modulo-con-agente.md
+
+plugins:
+  - search:
+      lang: es
+      separator: '[\s\-\.]'
+  - mermaid2
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - attr_list
+  - fenced_code
+  - codehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+  - pymdownx.highlight:
+      use_pygments: true
+      linenums: true
+      linenums_style: pymdownx-inline
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:pymdownx.emoji.twemoji
+      emoji_generator: !!python/name:pymdownx.emoji.to_svg
+
+extra:
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css

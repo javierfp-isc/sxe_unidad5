@@ -1,0 +1,28 @@
+# Vista previa local de UNA unidad (contenidos + prácticas) con MkDocs Material.
+#
+# Se publica en la raíz del repositorio de la unidad. El contenido vive en docs/
+# y el mkdocs.yml va dentro de docs/ con `docs_dir: .`.
+#
+#   docker compose up --build      # http://127.0.0.1:8895
+#   docker compose down
+#
+# Para previsualizar TODAS las unidades del módulo, ejecuta `docker compose up`
+# desde DOCS/<modulo>/ (usa su compose.yaml, fuera de publicacion/).
+#
+# El nombre del contenedor y el puerto los fija publicar.py con los valores de
+# `vista_previa` en repositorios.yml (por defecto, `<modulo>-unidad<N>-mkdocs` y 8890 + N).
+
+services:
+  mkdocs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sxe-unidad5-mkdocs
+    command: ["mkdocs", "serve", "--config-file", "docs/mkdocs.yml", "--dev-addr", "0.0.0.0:8000"]
+    ports:
+      # Puerto local: cada unidad usa el suyo para no interferir con otras vistas previas.
+      - "127.0.0.1:8895:8000"
+    volumes:
+      # Contenido en solo lectura: el servidor no modifica los Markdown.
+      - ./docs:/site/docs:ro
+    restart: "no"

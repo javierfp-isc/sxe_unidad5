@@ -1,0 +1,18 @@
+[options]
+; Ejemplo orientativo. Cópialo como odoo.conf (excluido de Git) o usa el que facilite el profesor.
+; Compose lo monta como /opt/odoo/odoo.conf.
+
+admin_passwd = abc123.
+db_host = db
+db_port = 5432
+db_user = odoo
+db_password = abc123.
+
+addons_path = /opt/odoo/src/OCB/addons,/opt/odoo/src/extra-addons
+
+http_port = 8069
+
+; El contenedor muestra este archivo en `docker compose logs odoo`.
+logfile = /var/log/odoo/odoo.log
+
+; Mantén aquí el resto de parámetros que requiera el stack del curso.

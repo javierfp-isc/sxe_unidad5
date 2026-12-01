@@ -1,0 +1,69 @@
+# Laboratorio Odoo 19 para el desarrollo de módulos con un agente de IA.
+#
+# Stack único que fusiona:
+#   - odoo-ai-lab: montaje de addons/ y de odoo.conf, fuentes OCB en solo lectura y
+#     variables en .env.
+#   - odoo-desarrollo: imagen propia con debugpy, script de servicio odoo.sh,
+#     filestore persistente y puertos de longpolling, depuración y PostgreSQL.
+#
+# Uso (desde esta carpeta):
+#   cp .env.example .env        # y ajusta las imágenes que facilite el profesor
+#   cp odoo.conf.example odoo.conf   # o copia el odoo.conf del curso
+#   docker compose up -d --build
+#
+# Todos los puertos se publican solo en 127.0.0.1: el laboratorio no es accesible
+# desde otros equipos de la red.
+
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-odoo-postgres:17}
+    container_name: postgres-ai-lab
+    hostname: postgres-ai-lab
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copia .env.example a .env y define POSTGRES_PASSWORD}
+    ports:
+      # Acceso a PostgreSQL desde el equipo (psql, pgAdmin, extensiones del IDE)
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - postgres-ai-data:/var/lib/postgresql/data
+
+  odoo:
+    image: ${ODOO_IMAGE:-odoo:19-desarrollo}
+    build:
+      context: ./odoo
+      dockerfile: Dockerfile
+      args:
+        ODOO_BASE_IMAGE: ${ODOO_BASE_IMAGE:-odoo:19-auto}
+    container_name: odoo-ai-lab
+    hostname: odoo-ai-lab
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8069:8069"     # interfaz web
+      - "127.0.0.1:8072:8072"     # longpolling / gevent
+      - "127.0.0.1:15678:5678"    # depurador debugpy (lo abre odoo.sh)
+    volumes:
+      # Fuentes OCB del equipo, en solo lectura: el agente no debe modificarlas
+      - ${ODOO_SRC:-~/odoo/src/OCB}:/opt/odoo/src/OCB:ro
+      # Módulos del alumno: aquí genera el agente el código
+      - ./addons:/opt/odoo/src/extra-addons
+      # Configuración de Odoo (copia local de odoo.conf.example o la del curso)
+      - ./odoo.conf:/opt/odoo/odoo.conf:ro
+      # Adjuntos de las bases de datos (filestore), persistentes entre recreaciones
+      - odoo-ai-fs:/opt/odoo/.local/share/Odoo/filestore
+    command:
+      - /bin/sh
+      - -c
+      - |
+          chown -R odoo:odoo /opt/odoo/.local/share/Odoo
+          mkdir -p /var/log/odoo && chown odoo:odoo /var/log/odoo
+          /etc/init.d/odoo.sh start
+          # Mantiene vivo el contenedor y envía el log de Odoo a `docker compose logs`
+          # (requiere `logfile = /var/log/odoo/odoo.log` en odoo.conf).
+          exec tail -F /var/log/odoo/odoo.log
+
+volumes:
+  postgres-ai-data:
+  odoo-ai-fs:

@@ -1,0 +1,603 @@
+/* ========================================
+   ESTILOS PERSONALIZADOS - MATERIALES DOCS
+   ======================================== */
+
+/* Colores de marca educativa */
+:root {
+  --md-primary-fg-color: #1e5a96;      /* Azul corporativo */
+  --md-accent-fg-color: #ff8c00;       /* Naranja educativo */
+  --md-code-bg-color: #f5f5f5;
+  --md-code-fg-color: #263238;
+}
+
+/* ========== TIPOGRAFÍA ========== */
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  border-bottom: 3px solid var(--md-accent-fg-color);
+  padding-bottom: 10px;
+  margin-top: 2rem;
+}
+
+h2 {
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  margin-top: 2rem;
+  border-left: 4px solid var(--md-accent-fg-color);
+  padding-left: 12px;
+}
+
+h3 {
+  font-weight: 500;
+  color: #333;
+  margin-top: 1.5rem;
+}
+
+/* ========== ADMONITIONS ========== */
+
+.admonition {
+  border-radius: 8px;
+  border-left: 4px solid;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin: 1.5rem 0;
+  padding: 12px 16px;
+}
+
+.admonition.note {
+  border-left-color: #2196F3;
+  background-color: #E3F2FD;
+}
+
+.admonition.note > .admonition-title {
+  color: #1976D2;
+  font-weight: 600;
+}
+
+.admonition.warning {
+  border-left-color: #FF9800;
+  background-color: #FFF3E0;
+}
+
+.admonition.warning > .admonition-title {
+  color: #E65100;
+  font-weight: 600;
+}
+
+.admonition.tip {
+  border-left-color: #4CAF50;
+  background-color: #E8F5E9;
+}
+
+.admonition.tip > .admonition-title {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.admonition.example {
+  border-left-color: #9C27B0;
+  background-color: #F3E5F5;
+}
+
+.admonition.example > .admonition-title {
+  color: #6A1B9A;
+  font-weight: 600;
+}
+
+.admonition.danger {
+  border-left-color: #F44336;
+  background-color: #FFEBEE;
+}
+
+.admonition.danger > .admonition-title {
+  color: #C62828;
+  font-weight: 600;
+}
+
+/* ========== CÓDIGO ========== */
+
+code {
+  background-color: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Monaco', 'Courier New', monospace;
+  font-size: 0.95em;
+  color: #d63384;
+}
+
+pre {
+  background-color: #263238;
+  color: #aed581;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  border-left: 4px solid var(--md-accent-fg-color);
+  margin: 1.5rem 0;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* Syntax highlighting para bloques de código */
+.highlight {
+  background-color: #263238;
+  border-radius: 8px;
+}
+
+/* ========== TABLAS ========== */
+
+table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table th {
+  background-color: var(--md-primary-fg-color);
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+
+table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* ========== LISTAS DE TAREAS ========== */
+
+.task-list-item {
+  list-style-type: none;
+  margin-left: 0;
+}
+
+.task-list-item input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: var(--md-primary-fg-color);
+}
+
+.task-list-item input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ========== ENLACES ========== */
+
+a {
+  color: var(--md-primary-fg-color);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+a:hover {
+  border-bottom-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+/* ========== BLOCKQUOTES ========== */
+
+blockquote {
+  border-left: 4px solid var(--md-primary-fg-color);
+  padding-left: 16px;
+  margin-left: 0;
+  color: #666;
+  font-style: italic;
+}
+
+/* ========== TABS ========== */
+
+.tabbed-set {
+  margin: 1.5rem 0;
+}
+
+.tabbed-content {
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 16px;
+}
+
+.tabbed-labels {
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #ddd;
+  border-bottom: none;
+}
+
+.tabbed-labels > label {
+  background-color: #f5f5f5;
+  border-right: 1px solid #ddd;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.tabbed-labels > label:hover {
+  background-color: #e8e8e8;
+  color: var(--md-primary-fg-color);
+}
+
+.tabbed-labels > label.tabbed-selected {
+  background-color: white;
+  color: var(--md-primary-fg-color);
+  border-bottom: 3px solid var(--md-accent-fg-color);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .md-grid {
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  code {
+    font-size: 0.85rem;
+  }
+
+  pre {
+    font-size: 0.85rem;
+    padding: 12px;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  table th, table td {
+    padding: 8px 12px;
+  }
+
+  .admonition {
+    padding: 8px 12px;
+  }
+}
+
+/* ========== ACCESIBILIDAD ========== */
+
+/* Mejor contraste en modo oscuro */
+@media (prefers-color-scheme: dark) {
+  code {
+    background-color: #2d2d2d;
+    color: #a6d995;
+  }
+
+  a {
+    color: #64b5f6;
+  }
+
+  a:hover {
+    color: #ff8c00;
+  }
+
+  blockquote {
+    color: #aaa;
+    border-left-color: #64b5f6;
+  }
+
+  table th {
+    background-color: #1565c0;
+  }
+
+  table tbody tr:hover {
+    background-color: #2d2d2d;
+  }
+
+  .admonition.note {
+    background-color: #1a237e;
+    border-left-color: #64b5f6;
+  }
+
+  .admonition.note > .admonition-title {
+    color: #64b5f6;
+  }
+
+  .admonition.warning {
+    background-color: #2d1810;
+    border-left-color: #ff8c00;
+  }
+
+  .admonition.warning > .admonition-title {
+    color: #ffb74d;
+  }
+
+  .admonition.tip {
+    background-color: #1b5e20;
+    border-left-color: #81c784;
+  }
+
+  .admonition.tip > .admonition-title {
+    color: #81c784;
+  }
+}
+
+/* ── Ejecución de órdenes desde el navegador (javascripts/lab-puente.js) ── */
+.highlight.lab-ejecutable > .filename {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.lab-barra {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.4em;
+}
+
+.lab-boton {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  cursor: pointer;
+}
+
+.lab-boton:hover:not(:disabled) {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.lab-boton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lab-boton--ejecutar {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.lab-boton--detener {
+  border-color: #c62828;
+  color: #c62828;
+}
+
+.md-typeset .lab-salida {
+  margin: 0;
+  border-top: 1px dashed var(--md-default-fg-color--lighter);
+  max-height: 32em;
+  overflow: auto;
+}
+
+.md-typeset .lab-salida > code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lab-orden {
+  font-weight: 700;
+}
+
+.lab-prompt {
+  color: var(--md-primary-fg-color);
+  user-select: none;
+}
+
+.lab-pie {
+  padding: 0.3em 1em;
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-code-bg-color);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.lab-pie--ok { color: #2e7d32; }
+.lab-pie--aviso { color: #ef6c00; }
+.lab-pie--error { color: #c62828; }
+
+/* Terminal «Otra orden» bajo un bloque ejecutable */
+.lab-consola {
+  border-top: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-code-bg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.85em;
+}
+
+.lab-consola__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 1em;
+  font-family: var(--md-text-font-family);
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+  border-bottom: 1px dashed var(--md-default-fg-color--lighter);
+}
+
+.lab-consola__salida {
+  max-height: 24em;
+  overflow: auto;
+  padding: 0.5em 1em;
+  border-bottom: 1px dashed var(--md-default-fg-color--lightest);
+}
+
+.lab-consola__salida > code {
+  display: block;
+  padding: 0;
+  background: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 1em;
+}
+
+.lab-consola__entrada {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  padding: 0.4em 1em;
+  cursor: text;
+}
+
+.lab-consola__entrada > .lab-prompt {
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lab-consola__entrada > textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  color: var(--md-code-fg-color);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.lab-consola__ayuda {
+  padding: 0.2em 1em 0.4em;
+  font-family: var(--md-text-font-family);
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Recuadro «Ejecutar las órdenes desde el navegador» (!!! navegador "..."): más visible que un tip */
+:root {
+  --md-admonition-icon--navegador: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h16V6H4zm2 2.5 4 3.5-4 3.5v-2.2L7.8 12 6 10.7V8.5zm5 6.5h6v2h-6v-2z"/></svg>');
+}
+
+.md-typeset .admonition.navegador {
+  border: 2px solid #3949AB;
+  border-left-width: 8px;
+  background-color: #E8EAF6;
+  box-shadow: 0 4px 14px rgba(57, 73, 171, 0.25);
+  font-size: 0.75rem;
+}
+
+.md-typeset .navegador > .admonition-title {
+  background-color: rgba(57, 73, 171, 0.15);
+  color: #283593;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.md-typeset .navegador > .admonition-title::before {
+  background-color: #3949AB;
+  -webkit-mask-image: var(--md-admonition-icon--navegador);
+  mask-image: var(--md-admonition-icon--navegador);
+}
+
+@media (prefers-color-scheme: dark) {
+  .md-typeset .admonition.navegador {
+    background-color: #1a1f3d;
+    border-color: #7986CB;
+  }
+
+  .md-typeset .navegador > .admonition-title {
+    color: #9FA8DA;
+  }
+
+  .md-typeset .navegador > .admonition-title::before {
+    background-color: #9FA8DA;
+  }
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.navegador {
+  background-color: #1a1f3d;
+  border-color: #7986CB;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .navegador > .admonition-title {
+  color: #9FA8DA;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .navegador > .admonition-title::before {
+  background-color: #9FA8DA;
+}
+
+/* Recuadro «Topología en vivo» (!!! topologia "..."), con el grafo de containerlab incrustado */
+:root {
+  --md-admonition-icon--topologia: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1v3h6a1 1 0 0 1 1 1v4h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h1v-3H6v3h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h1v-4a1 1 0 0 1 1-1h6V8h-1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/></svg>');
+}
+
+.md-typeset .admonition.topologia {
+  border: 2px solid #00897B;
+  border-left-width: 8px;
+  background-color: #E0F2F1;
+}
+
+.md-typeset .topologia > .admonition-title {
+  background-color: rgba(0, 137, 123, 0.15);
+  color: #00695C;
+  font-weight: 700;
+}
+
+.md-typeset .topologia > .admonition-title::before {
+  background-color: #00897B;
+  -webkit-mask-image: var(--md-admonition-icon--topologia);
+  mask-image: var(--md-admonition-icon--topologia);
+}
+
+.lab-grafo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.lab-grafo-nota {
+  font-size: 0.9em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .md-typeset .admonition.topologia {
+    background-color: #10302c;
+    border-color: #4DB6AC;
+  }
+
+  .md-typeset .topologia > .admonition-title {
+    color: #80CBC4;
+  }
+
+  .md-typeset .topologia > .admonition-title::before {
+    background-color: #80CBC4;
+  }
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.topologia {
+  background-color: #10302c;
+  border-color: #4DB6AC;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .topologia > .admonition-title {
+  color: #80CBC4;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .topologia > .admonition-title::before {
+  background-color: #80CBC4;
+}

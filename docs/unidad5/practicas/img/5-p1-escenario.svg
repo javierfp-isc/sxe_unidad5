@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1000 510" width="1000" height="510" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="1000" height="510" rx="16" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Laboratorio odoo-ai-lab</text>
+
+  <defs>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e63b5"/>
+    </marker>
+    <marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8710a"/>
+    </marker>
+  </defs>
+
+  <!-- Tu equipo -->
+  <text x="40" y="92" font-size="14" font-weight="bold" fill="#777">Tu equipo (carpeta laboratorios/odoo-ai-lab/)</text>
+
+  <rect x="40" y="110" width="150" height="56" rx="10" fill="#eef4fb" stroke="#1e63b5" stroke-width="2"/>
+  <text x="115" y="144" text-anchor="middle" font-size="17" font-weight="bold" fill="#333">Alumno</text>
+
+  <rect x="270" y="110" width="170" height="56" rx="10" fill="#eef4fb" stroke="#1e63b5" stroke-width="2"/>
+  <text x="355" y="144" text-anchor="middle" font-size="17" font-weight="bold" fill="#333">Agente IA</text>
+
+  <rect x="30" y="220" width="280" height="80" rx="10" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333" text-anchor="middle">
+    <text x="170" y="254">AGENTS.md · requirements/</text>
+    <text x="170" y="278">templates/ · examples/ · docs/</text>
+  </g>
+
+  <rect x="330" y="230" width="170" height="56" rx="10" fill="#fff4ea" stroke="#e8710a" stroke-width="2"/>
+  <text x="415" y="264" text-anchor="middle" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="16" font-weight="bold" fill="#333">addons/</text>
+
+  <rect x="330" y="330" width="170" height="56" rx="10" fill="#f6f8fa" stroke="#999" stroke-width="1.5"/>
+  <text x="415" y="354" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">Fuentes OCB 19</text>
+  <text x="415" y="374" text-anchor="middle" font-size="13" fill="#555">ODOO_SRC · solo lectura</text>
+
+  <!-- Flechas del equipo -->
+  <path d="M190,138 L266,138" fill="none" stroke="#555" stroke-width="2" marker-end="url(#mg)"/>
+  <text x="228" y="128" text-anchor="middle" font-size="12" fill="#555">órdenes</text>
+
+  <path d="M310,166 L240,216" fill="none" stroke="#555" stroke-width="2" marker-end="url(#mg)"/>
+  <text x="268" y="186" text-anchor="end" font-size="12" fill="#555">lee</text>
+
+  <path d="M385,166 L405,226" fill="none" stroke="#e8710a" stroke-width="2" marker-end="url(#mo)"/>
+  <text x="402" y="200" font-size="12" fill="#e8710a">escribe el módulo</text>
+
+  <!-- Stack Docker Compose -->
+  <rect x="600" y="90" width="370" height="400" rx="12" fill="#fafafa" stroke="#bbb" stroke-dasharray="6 4"/>
+  <text x="785" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#777">Docker Compose</text>
+
+  <rect x="630" y="150" width="310" height="220" rx="10" fill="#eef4fb" stroke="#1e63b5" stroke-width="2"/>
+  <text x="785" y="182" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">odoo-ai-lab</text>
+  <text x="785" y="206" text-anchor="middle" font-size="14" fill="#555">Odoo 19 + debugpy</text>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#333">
+    <text x="648" y="258">/opt/odoo/src/extra-addons</text>
+    <text x="648" y="362">/opt/odoo/src/OCB</text>
+  </g>
+
+  <rect x="630" y="400" width="310" height="64" rx="10" fill="#eef4fb" stroke="#1e63b5" stroke-width="2"/>
+  <text x="785" y="428" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">postgres-ai-lab</text>
+  <text x="785" y="450" text-anchor="middle" font-size="14" fill="#555">PostgreSQL 17</text>
+
+  <!-- Montajes -->
+  <path d="M500,258 L626,258" fill="none" stroke="#e8710a" stroke-width="2" marker-end="url(#mo)"/>
+  <text x="563" y="250" text-anchor="middle" font-size="12" fill="#e8710a">montada</text>
+
+  <path d="M500,358 L626,358" fill="none" stroke="#555" stroke-width="2" marker-end="url(#mg)"/>
+  <text x="563" y="350" text-anchor="middle" font-size="12" fill="#555">montada</text>
+
+  <!-- Base de datos -->
+  <path d="M785,370 L785,396" fill="none" stroke="#1e63b5" stroke-width="2" marker-end="url(#mb)"/>
+  <text x="795" y="388" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#1e63b5">db:5432</text>
+
+  <!-- Navegador -->
+  <path d="M115,110 L115,70 L880,70 L880,146" fill="none" stroke="#1e63b5" stroke-width="2" marker-end="url(#mb)"/>
+  <text x="500" y="62" text-anchor="middle" font-size="13" fill="#1e63b5">navegador: http://127.0.0.1:8069</text>
+</svg>

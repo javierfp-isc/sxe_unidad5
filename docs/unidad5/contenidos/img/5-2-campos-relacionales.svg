@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 620" width="960" height="620" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="620" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Qué guarda la base de datos para cada campo relacional</text>
+
+  <defs>
+    <marker id="rb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e63b5"/>
+    </marker>
+    <marker id="rg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#188038"/>
+    </marker>
+  </defs>
+
+  <!-- Tabla autor -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="40" y="84" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="bold">biblioteca_autor</text>
+    <rect x="40" y="94" width="230" height="28" fill="#e8710a"/>
+    <text x="52" y="113" fill="#fff">id</text><text x="92" y="113" fill="#fff">name</text>
+    <rect x="40" y="122" width="230" height="28" fill="#fff"/>
+    <rect x="40" y="122" width="40" height="28" fill="#fde3c8"/>
+    <text x="52" y="141" font-weight="bold">1</text><text x="92" y="141">Cervantes</text>
+    <rect x="40" y="150" width="230" height="28" fill="#f6f8fa"/>
+    <rect x="40" y="150" width="40" height="28" fill="#fde3c8"/>
+    <text x="52" y="169" font-weight="bold">2</text><text x="92" y="169">Pérez Galdós</text>
+    <rect x="40" y="94" width="230" height="84" fill="none" stroke="#e8710a"/>
+  </g>
+
+  <!-- Tabla libro -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="360" y="84" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="bold">biblioteca_libro</text>
+    <rect x="360" y="94" width="300" height="28" fill="#1e63b5"/>
+    <text x="372" y="113" fill="#fff">id</text><text x="412" y="113" fill="#fff">name</text><text x="584" y="113" fill="#fff">autor_id</text>
+    <rect x="360" y="122" width="300" height="28" fill="#fff"/>
+    <text x="372" y="141">10</text><text x="412" y="141">Don Quijote</text><text x="610" y="141" font-weight="bold">1</text>
+    <rect x="360" y="150" width="300" height="28" fill="#f6f8fa"/>
+    <text x="372" y="169">11</text><text x="412" y="169">Novelas ejemplares</text><text x="610" y="169" font-weight="bold">1</text>
+    <rect x="360" y="178" width="300" height="28" fill="#fff"/>
+    <text x="372" y="197">12</text><text x="412" y="197">Fortunata y Jacinta</text><text x="610" y="197" font-weight="bold">2</text>
+    <rect x="576" y="94" width="84" height="112" fill="#dbe7f8" fill-opacity="0.5" stroke="#1e63b5" stroke-dasharray="4 3"/>
+    <rect x="360" y="94" width="300" height="112" fill="none" stroke="#1e63b5"/>
+  </g>
+
+  <!-- Tabla etiqueta -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="740" y="84" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="bold">biblioteca_etiqueta</text>
+    <rect x="740" y="94" width="190" height="28" fill="#188038"/>
+    <text x="752" y="113" fill="#fff">id</text><text x="792" y="113" fill="#fff">name</text>
+    <rect x="740" y="122" width="190" height="28" fill="#fff"/>
+    <text x="752" y="141" font-weight="bold">1</text><text x="792" y="141">Novela</text>
+    <rect x="740" y="150" width="190" height="28" fill="#f6f8fa"/>
+    <text x="752" y="169" font-weight="bold">2</text><text x="792" y="169">Clásico</text>
+    <rect x="740" y="94" width="190" height="84" fill="none" stroke="#188038"/>
+  </g>
+
+  <!-- Many2one: autor_id -> autor.id -->
+  <path d="M618,210 C618,250 160,250 60,186" fill="none" stroke="#1e63b5" stroke-width="2" marker-end="url(#rb)"/>
+
+  <!-- Tabla intermedia -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="540" y="292" font-family="Roboto, Arial, sans-serif" font-size="14" font-weight="bold">Tabla intermedia (la crea el ORM)</text>
+    <rect x="540" y="302" width="390" height="28" fill="#188038"/>
+    <text x="552" y="321" fill="#fff">biblioteca_libro_id</text><text x="742" y="321" fill="#fff">biblioteca_etiqueta_id</text>
+    <rect x="540" y="330" width="390" height="28" fill="#fff"/>
+    <text x="552" y="349">10</text><text x="742" y="349">1</text>
+    <rect x="540" y="358" width="390" height="28" fill="#f6f8fa"/>
+    <text x="552" y="377">10</text><text x="742" y="377">2</text>
+    <rect x="540" y="386" width="390" height="28" fill="#fff"/>
+    <text x="552" y="405">11</text><text x="742" y="405">2</text>
+    <rect x="540" y="414" width="390" height="28" fill="#f6f8fa"/>
+    <text x="552" y="433">12</text><text x="742" y="433">1</text>
+    <rect x="540" y="302" width="390" height="140" fill="none" stroke="#188038"/>
+  </g>
+  <path d="M520,208 C520,280 520,316 536,316" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#rg)"/>
+  <path d="M835,180 L835,298" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#rg)"/>
+
+  <!-- Explicaciones -->
+  <g font-size="14" fill="#333">
+    <rect x="40" y="280" width="480" height="76" rx="8" fill="#e8f0fb" stroke="#1e63b5"/>
+    <text x="54" y="304" font-weight="bold" fill="#1e63b5">Many2one · autor_id</text>
+    <text x="54" y="326">Es una columna real de biblioteca_libro que guarda</text>
+    <text x="54" y="344">el id del autor.</text>
+
+    <rect x="40" y="368" width="480" height="96" rx="8" fill="#fff4e8" stroke="#e8710a"/>
+    <text x="54" y="392" font-weight="bold" fill="#e8710a">One2many · libro_ids (en el autor)</text>
+    <text x="54" y="414">No tiene columna. Son los libros cuyo autor_id apunta</text>
+    <text x="54" y="432">al autor: Cervantes → libros 10 y 11.</text>
+    <text x="54" y="452" font-size="13" fill="#555">Por eso necesita el Many2one inverso.</text>
+
+    <rect x="40" y="476" width="480" height="96" rx="8" fill="#e6f4ea" stroke="#188038"/>
+    <text x="54" y="500" font-weight="bold" fill="#188038">Many2many · etiqueta_ids</text>
+    <text x="54" y="522">Ninguna de las dos tablas tiene columna: cada fila</text>
+    <text x="54" y="540">de la tabla intermedia es una pareja libro-etiqueta.</text>
+    <text x="54" y="560" font-size="13" fill="#555">Don Quijote (10) es Novela y Clásico.</text>
+  </g>
+  <text x="745" y="476" text-anchor="middle" font-size="12" fill="#666">Si no indicas relation, el ORM elige el nombre</text>
+  <text x="745" y="494" text-anchor="middle" font-size="12" fill="#666">de la tabla y de sus columnas a partir de los modelos.</text>
+</svg>

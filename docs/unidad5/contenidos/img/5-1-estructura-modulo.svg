@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 560" width="960" height="560" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Cómo llega Odoo a cada archivo del módulo</text>
+
+  <defs>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e63b5"/>
+    </marker>
+    <marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8710a"/>
+    </marker>
+  </defs>
+
+  <!-- Árbol: x=110, interlínea 34, y0=96 -->
+  <rect x="40" y="66" width="440" height="430" rx="10" fill="#f6f8fa" stroke="#ccc"/>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="16" fill="#333">
+    <text x="110" y="100" font-weight="bold">biblioteca/</text>
+    <text x="110" y="134">├── <tspan fill="#1e63b5" font-weight="bold">__init__.py</tspan></text>
+    <text x="110" y="168">├── <tspan fill="#e8710a" font-weight="bold">__manifest__.py</tspan></text>
+    <text x="110" y="202">├── <tspan fill="#1e63b5">models/</tspan></text>
+    <text x="110" y="236">│   ├── <tspan fill="#1e63b5" font-weight="bold">__init__.py</tspan></text>
+    <text x="110" y="270">│   └── <tspan fill="#1e63b5">libro.py</tspan></text>
+    <text x="110" y="304">├── views/</text>
+    <text x="110" y="338">│   └── <tspan fill="#e8710a">libro_views.xml</tspan></text>
+    <text x="110" y="372">├── security/</text>
+    <text x="110" y="406">│   └── <tspan fill="#e8710a">ir.model.access.csv</tspan></text>
+    <text x="110" y="440">└── data/</text>
+    <text x="110" y="474">    └── <tspan fill="#e8710a">libro_demo.xml</tspan></text>
+  </g>
+
+  <!-- Cadena Python: a la izquierda del árbol -->
+  <path d="M104,129 C66,132 66,194 104,197" fill="none" stroke="#1e63b5" stroke-width="2" marker-end="url(#mb)"/>
+  <path d="M104,231 C72,234 72,262 104,265" fill="none" stroke="#1e63b5" stroke-width="2" marker-end="url(#mb)"/>
+
+  <!-- Cadena de datos: a la derecha del árbol -->
+  <path d="M304,163 L450,163 L450,401 L384,401" fill="none" stroke="#e8710a" stroke-width="2" marker-end="url(#mo)"/>
+  <path d="M450,333 L344,333" fill="none" stroke="#e8710a" stroke-width="2" marker-end="url(#mo)"/>
+  <path d="M450,401 L450,469 L336,469" fill="none" stroke="#e8710a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mo)"/>
+  <g font-size="12" fill="#e8710a" font-weight="bold">
+    <text x="444" y="326" text-anchor="end">data ②</text>
+    <text x="444" y="394" text-anchor="end">data ①</text>
+    <text x="444" y="462" text-anchor="end">demo</text>
+  </g>
+
+  <!-- Explicación: Python -->
+  <rect x="510" y="66" width="420" height="200" rx="10" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+  <text x="530" y="94" font-size="16" font-weight="bold" fill="#1e63b5">Código Python: cadena de importaciones</text>
+  <text x="530" y="118" font-size="14" fill="#333">Odoo importa el paquete del módulo y cada</text>
+  <text x="530" y="136" font-size="14" fill="#333">__init__.py importa lo que hay debajo:</text>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <rect x="530" y="150" width="380" height="48" rx="6" fill="#fff" stroke="#c9d8ef"/>
+    <text x="542" y="170" fill="#888" font-size="11">__init__.py</text>
+    <text x="542" y="189">from . import models</text>
+    <rect x="530" y="206" width="380" height="48" rx="6" fill="#fff" stroke="#c9d8ef"/>
+    <text x="542" y="226" fill="#888" font-size="11">models/__init__.py</text>
+    <text x="542" y="245">from . import libro</text>
+  </g>
+
+  <!-- Explicación: datos -->
+  <rect x="510" y="282" width="420" height="200" rx="10" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+  <text x="530" y="310" font-size="16" font-weight="bold" fill="#e8710a">Datos: los declara el manifiesto, en orden</text>
+  <text x="530" y="334" font-size="14" fill="#333">Se cargan al instalar o actualizar el módulo,</text>
+  <text x="530" y="352" font-size="14" fill="#333">en el orden de la lista:</text>
+  <rect x="530" y="364" width="380" height="104" rx="6" fill="#fff" stroke="#f3cfa6"/>
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13" fill="#333">
+    <text x="542" y="384" fill="#888" font-size="11">__manifest__.py</text>
+    <text x="542" y="404">'data': [</text>
+    <text x="542" y="422">    'security/ir.model.access.csv',  ①</text>
+    <text x="542" y="440">    'views/libro_views.xml',         ②</text>
+    <text x="542" y="458">], 'demo': ['data/libro_demo.xml'],</text>
+  </g>
+
+  <text x="480" y="520" text-anchor="middle" font-size="14" fill="#333" font-weight="bold">Un archivo que nadie importa ni declara en el manifiesto no se carga.</text>
+  <text x="260" y="544" text-anchor="middle" font-size="12" fill="#666">Azul: Python, por importación · Naranja: datos, por el manifiesto</text>
+  <text x="720" y="544" text-anchor="middle" font-size="12" fill="#666">Discontinua: solo en modo demostración</text>
+</svg>
