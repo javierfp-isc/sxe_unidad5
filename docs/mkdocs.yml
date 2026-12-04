@@ -91,3 +91,8 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  # Asistente de consultas sobre la página (tutor-config.js lo genera publicar.py)
+  - javascripts/tutor-config.js
+  - javascripts/tutor.js
